@@ -4,8 +4,8 @@ This plugin provides a two-way synchronization between your Super Productivity p
 
 ## Installation
 
-1. Open Super Productivity and go to **Settings** > **Plugins**.
-2. Click **Install from file** (older versions: **Choose Plugin File**) and select the `google-tasks-sync.zip` file.
+1. Download the latest `google-tasks-sync-<version>.zip` from the [Releases page](https://github.com/sjbahmani/SuperProductivity-GoogleTasks-Sync/releases/latest).
+2. Open Super Productivity, go to **Settings** > **Plugins** > **Community**, click **Install from file** (older versions: **Choose Plugin File**) and select the zip.
 3. Reload Super Productivity.
 
 Requires the Super Productivity **desktop app** with plugin OAuth support (`PluginAPI.startOAuthFlow`).
@@ -33,21 +33,53 @@ If the plugin you installed ships with a built-in Client ID (see [For maintainer
 
 ### Option B: use your own Google Client ID (one-time, about 5 minutes)
 
-Google requires every app that accesses Google Tasks to have an OAuth Client ID. If the plugin has no built-in one, create your own once:
+Google requires every app that accesses Google Tasks to have an OAuth Client ID. If the plugin has no built-in one, create your own once. You only need a Google account and a browser. No credit card is needed.
 
-1. **Enable the API.** Open the [Google Tasks API page](https://console.cloud.google.com/apis/library/tasks.googleapis.com), create or select a project, and click **Enable**.
-2. **Set up the consent screen.** Open [Google Auth Platform](https://console.cloud.google.com/auth/overview), click **Get started**, enter an app name and your email, choose **External**, and create it.
-3. **Fill in Branding.** Under **Branding**, Google requires these before you can publish:
-   - App name, user support email and developer contact email.
-   - An **application home page** and a **privacy policy** link. Any public pages you control work, for example a GitHub Pages site of your fork.
-   - The domain of those links under **Authorized domains** (for example `yourname.github.io`).
-   - Do **not** upload a logo: that forces a Google verification review.
-4. **Publish.** Under **Audience**, click **Publish app** so the status is **In production**. Apps left in **Testing** are logged out by Google every 7 days.
-5. **Create the client.** Under **Clients**, click **Create client**, choose **Desktop app**, and click **Create**. No redirect URI is needed: Desktop clients accept the local `127.0.0.1` redirect on any port.
-6. **Connect.** In the plugin's side panel, open **Advanced: use your own Google Client ID**, paste the **Client ID** and **Client Secret**, and click **Connect with Google**.
-7. Google shows **"Google hasn't verified this app"**. Click **Advanced** > **Go to (your app)**. It is your own app.
+#### Step 1: Create a project and enable the Google Tasks API
 
-You can skip steps 3 and 4 and stay in Testing. Everything works, but you will need to click **Connect with Google** again every 7 days.
+1. Open the [Google Tasks API page](https://console.cloud.google.com/apis/library/tasks.googleapis.com).
+2. In the project picker at the top, click **New Project**, give it a name (for example `sp-tasks`), and click **Create**.
+3. Make sure the new project is selected at the top, then click **Enable**.
+
+#### Step 2: Create the OAuth consent screen
+
+1. Open [Google Auth Platform](https://console.cloud.google.com/auth/overview) and click **Get started**.
+2. **App information**: enter an app name (for example `SP Google Tasks`) and choose your email as **User support email**.
+3. **Audience**: choose **External**.
+4. **Contact information**: enter your email.
+5. Accept the terms and click **Create**.
+
+#### Step 3: Publish the app (recommended)
+
+If you skip this step, the app stays in **Testing** and Google logs you out every 7 days.
+
+1. Open **Branding** in the left menu and fill in:
+   - **Application home page**: `https://sjbahmani.github.io/SuperProductivity-GoogleTasks-Sync/`
+   - **Application privacy policy link**: `https://sjbahmani.github.io/SuperProductivity-GoogleTasks-Sync/privacy.html`
+   - **Application terms of service link** (optional): the same privacy link.
+   - **Authorized domains**: click **Add domain** and enter `sjbahmani.github.io`.
+   - **Developer contact information**: your email.
+   - Do **not** upload a logo. A logo forces a Google verification review.
+   - Click **Save**.
+2. Open **Audience**, click **Publish app**, then **Confirm**. The status changes to **In production**.
+
+These two pages are this plugin's public home page and privacy policy, so you can use them for your own app. If you prefer, host your own pages and use their domain instead.
+
+**If you don't publish:** under **Audience** > **Test users**, click **Add users** and add your own Google email. Without this, Google won't let you sign in. You'll also need to click **Connect with Google** again every 7 days.
+
+#### Step 4: Create the Client ID
+
+1. Open **Clients** in the left menu and click **Create client**.
+2. **Application type**: **Desktop app**. It must be this type: a **Web application** client fails with `redirect_uri_mismatch`.
+3. Enter a name and click **Create**. No redirect URI is needed, because Desktop clients accept the local `127.0.0.1` redirect on any port.
+4. Copy the **Client ID** and **Client secret**.
+
+#### Step 5: Connect the plugin
+
+1. In the plugin's side panel, open **Advanced: use your own Google Client ID**.
+2. Paste the **Client ID** and **Client Secret**, and click **Connect with Google**.
+3. Google shows **"Google hasn't verified this app"**. Click **Advanced**, then **Go to (your app) (unsafe)**, then **Allow**. It is your own app (see below).
+4. Under **List Mappings**, map each Google list to a project and click **Save Mappings**.
 
 ### What you will see when connecting (this is normal)
 
